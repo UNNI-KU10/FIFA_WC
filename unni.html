@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>2026 World Cup Choice</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .container {
+            width: 500px;
+            margin: auto;
+        }
+
+        input, button {
+            padding: 10px;
+            margin: 10px;
+            width: 80%;
+        }
+
+        #questionSection {
+            display: none;
+        }
+
+        #userList {
+            list-style: none;
+            padding: 0;
+        }
+
+        #userList li {
+            background: #f2f2f2;
+            margin: 5px;
+            padding: 8px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div id="registerSection">
+        <h2>Registration</h2>
+
+        <input type="text" id="name" placeholder="Enter your name">
+        <br>
+
+        <button onclick="register()">Register</button>
+    </div>
+
+    <div id="questionSection">
+        <h2 id="welcomeText"></h2>
+
+        <p>
+            <strong>
+                Which football team are you choosing for the 2026 World Cup?
+            </strong>
+        </p>
+
+        <input type="text" id="teamChoice" placeholder="Type your team here">
+        <br>
+
+        <button onclick="submitChoice()">Submit</button>
+
+        <p id="result"></p>
+    </div>
+
+    <hr>
+
+    <h3>Registered Users</h3>
+    <ul id="userList"></ul>
+
+</div>
+
+<script>
+
+loadUsers();
+
+function register() {
+
+    const name = document.getElementById("name").value.trim();
+
+    if (name === "") {
+        alert("Please enter your name.");
+        return;
+    }
+
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    users.push(name);
+
+    localStorage.setItem("users", JSON.stringify(users));
+
+    loadUsers();
+
+    document.getElementById("registerSection").style.display = "none";
+    document.getElementById("questionSection").style.display = "block";
+    document.getElementById("welcomeText").innerText =
+        "Welcome, " + name + "!";
+}
+
+function submitChoice() {
+
+    const team = document.getElementById("teamChoice").value.trim();
+
+    if (team === "") {
+        alert("Please enter a team name.");
+        return;
+    }
+
+    document.getElementById("result").innerText =
+        "Your choice for the 2026 World Cup is: " + team;
+}
+
+function loadUsers() {
+
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    let list = document.getElementById("userList");
+
+    list.innerHTML = "";
+
+    users.forEach(function(user) {
+
+        let li = document.createElement("li");
+
+        li.textContent = user;
+
+        list.appendChild(li);
+
+    });
+}
+
+</script>
+
+</body>
+</html>
